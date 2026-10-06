@@ -395,3 +395,181 @@
 
 //     return res.send(mongoData);
 // }));
+
+
+// const {
+//     factions,
+//     patchPeriods,
+//     weaponsDict,
+//     strategemsDict
+// } = require('./constants');
+
+// const {
+//     getHistoricalData,
+//     saveCategoryData,
+//     computeFactionTotals,
+//     buildFilter,
+//     getItemDetails,
+//     getDistributions,
+//     getMissionsByLength,
+//     parseMMDDYYYY,
+//     computeFactionTotals2,
+//     parseTotals2,
+//     getItemsRanks,
+// } = require('./utils');
+
+// const {
+//     buildItemsChartsStats,
+//     buildGamesFilter
+// } = require('./aggregate_utils');
+
+// const {
+//     getItemStats,
+//     getTotals
+// } = require('./mongo_utils');
+
+// const {
+//     GameModel,
+//     StrategemDetailsModel,
+//     WeaponDetailsModel,
+//     AggregateModels,
+//     DetailsModels
+// } = require('./mongo');
+
+// const itemsStatsHandler = async (req) => {
+//     const { faction, difficulty, mission, patch_id, modifier = 'ALL', type } = req.query;
+//     const Model = AggregateModels[type];
+//     const patch = Number(patch_id);
+//     const diff = Number(difficulty);
+
+//     // const docs = await Model.find({
+//     //     faction,
+//     //     difficulty: diff,
+//     //     mission,
+//     //     modifier,
+//     //     patch: { $in: [patch, patch - 1] }
+//     // }).lean();
+
+//     // return buildItemsChartsStats(docs, patch);
+
+//     const result = {};
+//     let gamesT = 0;
+//     let loadoutT = 0;
+//     for (let pId = 3; pId < patchPeriods.length; pId++) {
+//         const element = patchPeriods[pId];
+        
+//         const docs = await Model.find({
+//             faction,
+//             difficulty: diff,
+//             mission,
+//             modifier,
+//             patch: { $in: [pId, pId - 1] }
+//         }).lean();
+
+//         const chart = buildItemsChartsStats(docs, pId);
+//         gamesT += chart.total.games;
+//         loadoutT += chart.total.loadouts;
+
+
+//         let top10 = [];
+//         if (type === "strategem") {
+//             const entries = Object.entries(chart.items)
+//             category = 'Support';
+//             const filteredByCat = entries.filter(([key]) => category === "All" || strategemsDict[key].category === category)
+//             top10 = filteredByCat.slice(0, 10);
+//         } else if (type === "weapons") {
+//             const entries = Object.entries(chart.items)
+//             category = 'Secondary';
+//             const filteredByCat = entries.filter(([key]) => category === "All" || weaponsDict[key].category === category)
+//             top10 = filteredByCat.slice(0, 5);
+//         }
+
+
+//         for (let i = 0; i < top10.length; i++) {
+//             const element = top10[i];
+//             const key = element[0];
+//             if (result[key]) {
+//                 result[key]++;
+//             } else {
+//                 result[key] = 1;
+//             }
+//         }
+
+//     }
+//     const resultEntries = Object.entries(result).sort(([, a], [, b]) => b - a);
+//     console.log(resultEntries);
+//     const respItems = Object.fromEntries(
+//         Object.entries(resultEntries).map(([key, value]) => [
+//             value[0],
+//             {
+//                 loadouts_total: value[1],
+//                 loadouts_percentage: value[1],
+//                 avg_level: value[1],
+//                 change: value[1],
+//                 isNew: false,
+//             },
+//         ])
+//     );
+
+
+//     const resp = {
+//         "total": { games: 11, loadouts: 11 },
+//         "total2": { games: gamesT, loadouts: loadoutT },
+//         "items": respItems
+//     }
+//     return resp;
+
+// };
+
+// const strategemDetailsHandler = async (req) => {
+//     const { patch_id } = req.query;
+//     const data = await StrategemDetailsModel.findOne({ patch: patch_id }).lean();
+//     return data?.items || {};
+// };
+
+
+// const weaponDetailsHandler = async (req) => {
+//     const { patch_id } = req.query;
+//     const data = await WeaponDetailsModel.findOne({ patch: patch_id }).lean();
+//     return data?.items || {};
+// };
+
+
+// const dataStatusHandler = async (req) => {
+//     const currentPatch = patchPeriods[patchPeriods.length - 1]
+//     const start = new Date(currentPatch.start)
+//     const end = currentPatch.end === "Present" ? new Date() : new Date(currentPatch.end)
+
+//     const games = await GameModel.find({ createdAt: { $gte: start, $lte: end } })
+
+//     const counts = factions.map(faction => {
+//         let gameCount = 0
+//         games.forEach(game => {
+//             if (game.faction === faction) gameCount++
+//         })
+//         return gameCount
+//     })
+
+//     return counts
+// }
+
+// const gamesHandler = async (req) => {
+//     const { faction, patch, difficulty, mission } = req.query;
+//     const patchPeriod = patchPeriods.find((item) => item.id === Number(patch));
+
+//     const filter = buildGamesFilter(faction, patchPeriod, difficulty, mission);
+//     const mongoData = await GameModel.find(filter).lean()
+
+//     const distributions = getDistributions(mongoData);
+
+//     return { games: mongoData, distributions };
+// };
+
+
+// module.exports = {
+//     itemsStatsHandler,
+//     strategemDetailsHandler,
+//     weaponDetailsHandler,
+//     dataStatusHandler,
+//     gamesHandler
+// };

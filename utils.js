@@ -116,6 +116,7 @@ const getDistributions = (data) => {
             if (player) {
                 if (player?.level) {
                     const lvlRounded = Math.min(300, Math.ceil(player.level / 30) * 30);
+                    
                     if (result.level[lvlRounded]) {
                         result.level[lvlRounded]++
                     } else {
