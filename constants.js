@@ -21,7 +21,8 @@ const patchPeriods = [
     { id: 11, name: "Entrenched Division", start: "03/17/2026", end: "04/27/2026" },
     { id: 12, name: "Exo Experts", start: "04/27/2026", end: "08/11/2026" },
     { id: 13, name: "Devoid of Liberty", start: "08/12/2026", end: "09/20/2026" },
-    { id: 14, name: "Ironclad Demoncracy", start: "09/21/2026", end: "Present" },
+    { id: 14, name: "Ironclad Democracy", start: "09/21/2026", end: "12/07/2026" },
+    { id: 15, name: "Wings of Annihilation", start: "12/08/2026", end: "Present" }
 ];
 
 const modifierNames = {
@@ -81,7 +82,8 @@ const armorNames = [
     'Concussive Padding, Hazmat',
     'Concussive Padding, Reinforced',
     'True Grit',
-    "Blunt-Force Mitigation"
+    "Blunt-Force Mitigation",
+    'Stationary Shroud'
 ];
 
 const missionNames = [
@@ -167,7 +169,7 @@ const strategemsDict = {
     barrage_gatling: createItem("Orbital Gatling Barrage", "Orbital Gatling Barrage", "Eagle/Orbital"),
     barrage_napalm: createItem("Orbital Napalm Barrage", "Orbital Napalm Barrage", "Eagle/Orbital"),
     barrage_walking: createItem("Orbital Walking Barrage", "Orbital Walking Barrage", "Eagle/Orbital"),
-    eagle_110mm: createItem("Eagle 110MM Rocket Pods", "Eagle 110MM Rocket Pods", "Eagle/Orbital"),
+    eagle_110mm: createItem("Eagle 110mm Rocket Pods", "Eagle 110mm Rocket Pods", "Eagle/Orbital"),
     eagle_500kg: createItem("Eagle 500KG Bomb", "Eagle 500KG Bomb", "Eagle/Orbital"),
     eagle_airstrike: createItem("Eagle Airstrike", "Eagle Airstrike", "Eagle/Orbital"),
     eagle_cluster: createItem("Eagle Cluster Bomb", "Eagle Cluster Bomb", "Eagle/Orbital"),
@@ -180,10 +182,10 @@ const strategemsDict = {
     exo_emancipator: createItem("Emancipator Exosuit", "EXO-49 Emancipator Exosuit", "Support"),
     exo_patriot: createItem("Patriot Exosuit", "EXO-45 Patriot Exosuit", "Support"),
     frv: createItem("Fast Recon Vehicle", "M-102 Fast Recon Vehicle", "Support"),
-    guard_breath: createItem("Guard Dog Breath", "AX/TX-13 Guard Dog Breath", "Support"),
-    guard_dog: createItem("Guard Dog", "AD-334 Guard Dog", "Support"),
-    guard_rover: createItem("Guard Dog Rover", "AX/LAS-5 Guard Dog Rover", "Support"),
-    guard_arc: createItem("Guard Dog Arc", "AX/ARC-3 Guard Dog K-9", "Support"),
+    guard_breath: createItem("Guard Dog Breath", "AX/TX-13 Dog Breath", "Support"),
+    guard_dog: createItem("Guard Dog", "AX/AR-23 Guard Dog", "Support"),
+    guard_rover: createItem("Guard Dog Rover", "AX/LAS-5 Rover", "Support"),
+    guard_arc: createItem("Guard Dog Arc", "AX/ARC-3 K-9", "Support"),
     mines_at: createItem("Anti-Tank Mines", "MD-17 Anti-Tank Mines", "Defensive"),
     mines_incendiary: createItem("Incendiary Mines", "MD-I4 Incendiary Mines", "Defensive"),
     mines_infantry: createItem("Anti-Personnel Minefield", "MD-6 Anti-Personnel Minefield", "Defensive"),
@@ -227,17 +229,17 @@ const strategemsDict = {
     sup_epoch: createItem("Epoch", "PLAS-45 Epoch", "Support"),
     backpack_warp: createItem("Warp Pack", "LIFT-182 Warp Pack", "Support"),
     sentry_laser: createItem("Laser Sentry", "A/LAS-98 Laser Sentry", "Defensive"),
-    sup_speargun: createItem("Speargun", "One True Flag", "Support"),
-    sup_eat_700: createItem("Expendable Napalm", "One True Flag", "Support"),
-    sup_solo_silo: createItem("Solo Silo", "One True Flag", "Support"),
+    sup_speargun: createItem("Speargun", "S-11 Speargun", "Support"),
+    sup_eat_700: createItem("Expendable Napalm", "EAT-700 Expendable Napalm", "Support"),
+    sup_solo_silo: createItem("Solo Silo", "MS-11 Solo Silo", "Support"),
     guard_hot: createItem("Hot Dog", "AX/FLAM-75 Hot Dog", "Support"),
     sup_defoliation_tool: createItem("Defoliation Tool", "CQC-9 Defoliation Tool", "Support"),
     sup_maxigun: createItem("Maxigun", "M-1000 Maxigun", "Support"),
     sup_c4_pack: createItem("C4 Pack", "B/MD C4 Pack", "Support"),
     sup_breaching_hammer: createItem("Breaching Hammer", "CQC-20 Breaching Hammer", "Support"),
     sup_leveller: createItem("Leveller", "EAT-411 Leveller", "Support"),
-    sup_belt_fed_gl: createItem("Belt-fed GL", "GL-28 Belt-fed GL", "Support"),
-    bastion: createItem("Bastion", "TD-220 Bastion", "Support"),
+    sup_belt_fed_gl: createItem("Belt-fed GL", "GL-28 Belt-Fed Grenade Launcher", "Support"),
+    bastion: createItem("Bastion", "TD-220 Bastion MK XVI", "Support"),
     sup_cremator: createItem("Cremator", "B/FLAM-80 Cremator", "Support"),
     sentry_gas: createItem("Gas Mortar", "A/GM-17 Gas Mortar Sentry", "Defensive"),
     sup_bullet_storm: createItem("Bullet Storm", "MGX-42 Bullet Storm", "Support"),
@@ -246,6 +248,11 @@ const strategemsDict = {
     sup_melta: createItem("Meltagun", "40-K Meltagun", "Support"),
     frv_supply: createItem("Supply FRV", "M-103 Supply FRV", "Support"),
     eagle_gas: createItem("Eagle Gas Strike", "Eagle Gas Strike", "Eagle/Orbital"),
+    maelstrom: createItem("Maelstrom", "TD-110 Maelstrom", "Support"),
+
+    sup_apex: createItem("Apex", "AMW-20 Apex", "Support"),
+    sup_nova: createItem("Nova", "LAS-44 Nova", "Support"),
+    frv_flame: createItem("Incinerator FRV", "M-104 Incinerator FRV", "Support"),
 };
 
 const weaponsDict = {
@@ -305,6 +312,10 @@ const weaponsDict = {
     evictor: createItem("Evictor", "GL-15 Evictor", "Primary", 'webp'),
     sai: createItem("Sai", "LAS-12 Sai", "Primary", 'webp'),
 
+    sightliner: createItem("Sightliner", "R-40 Sightliner", "Primary", 'webp'),
+    shear: createItem("Shear", "LAS-22 Shear", "Primary", 'webp'),
+    liberator_legacy: createItem("Liberator Legacy", "AR-23L Liberator Legacy", "Primary", 'webp'),
+
     peacemaker: createItem("Peacemaker", "P-2 Peacemaker", "Secondary", 'webp'),
     redeemer: createItem("Redeemer", "P-19 Redeemer", "Secondary", 'webp'),
     verdict: createItem("Verdict", "P-113 Verdict", "Secondary", 'webp'),
@@ -329,8 +340,10 @@ const weaponsDict = {
     veto: createItem("Veto", "P-69 Veto", "Secondary", 'webp'),
     missile_pistol: createItem("Missile Pistol", "P-33 Missile Pistol", "Secondary", 'webp'),
     bolt_pistol: createItem("Bolt Pistol", "40-K Bolt_Pistol", "Secondary", 'webp'),
-
     breacher: createItem("Breacher", "P-34 Breacher", "Secondary", 'webp'),
+
+    mist: createItem("Mist", "P-44 Mist", "Secondary", 'webp'),
+
 
     grenade_frag: createItem("Frag", "G-6 Frag", "Throwable", 'webp'),
     grenade_he: createItem("High Explosive", "G-12 High Explosive", "Throwable", 'webp'),
@@ -353,9 +366,11 @@ const weaponsDict = {
     grenade_shield: createItem("Shield", "G/SH-39 Shield", "Throwable", 'webp'),
     giga_grenade: createItem("Giga Grenade", "G-48 Giga Grenade", "Throwable", 'webp'),
     melta_mine: createItem("Melta Mine", "G/40-K Melta Mine", "Throwable", 'webp'),
-
     grenade_immolation: createItem("Immolation", "G-8 Immolation", "Throwable", 'webp'),
     grenade_at_seeker: createItem("AT Seeker", "G-60 Anti-Tank Seeker", "Throwable", 'webp'),
+
+    caltrops: createItem("Caltrops", "G-11 Caltrops", "Throwable", 'webp'),
+    hive: createItem("Hive", "BE-3 Hive", "Throwable", 'webp'),
 };
 
 const itemsDict = { ...strategemsDict, ...weaponsDict };
